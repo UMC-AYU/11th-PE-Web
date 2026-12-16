@@ -9,6 +9,7 @@ import { ApiModule } from "./api.module";
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: process.env.NODE_ENV === "production" ? ".env.production" : ".env.local",
     }),
 
     JwtModule.registerAsync({
@@ -41,8 +42,8 @@ import { ApiModule } from "./api.module";
       type: "mysql",
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT ?? 3306),
-      // 외부 관리형 DB가 TLS 연결을 요구하면 DB_SSL=true로 설정해요.
-      ssl: process.env.DB_SSL === "true" ? { minVersion: "TLSv1.2" } : undefined,
+      // RDS에 접속할 때 DB_SSL=true로 설정하면 AWS 인증서 묶음으로 서버를 검증해요.
+      ssl: process.env.DB_SSL === "true" ? "Amazon RDS" : undefined,
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
